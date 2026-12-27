@@ -8,6 +8,7 @@ import sys
 
 rgx_testnames = re.compile(r"\n\s*RUN_TEST\([\n\r\s]*([^)]+)\);")
 last_test_name = {}
+FEATURES = {"tests": ["results_per_test"]}
 
 
 def get_last_test_name(filepath):
@@ -24,7 +25,7 @@ def truncate(text, maxlength=500):
 
 
 def process_results(filepath):
-    output = {"version": 2, "status": "pass", "message": None, "tests": []}
+    output = {"features": FEATURES, "status": "pass", "message": None, "tests": []}
     pattern = r"(?m)^.*?((?P<file>test_.*\.c):\d+:(?P<name>\w+):(?:\033\[\d+m)?(?P<status>PASS|FAIL)(?:\033\[\d+m)?(?:: (?P<message>.*))?)$"
     text = filepath.read_text()
     # remove text "Compiling tests.out"
